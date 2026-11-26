@@ -1,0 +1,183 @@
+@use "fonts" as *;
+@use "colors" as *;
+@use "mediaqueries" as *;
+
+// Couleur d'accent des ombres et du survol (change-la ici si tu préfères le vert: #3ffc8c)
+$hello-accent: $yellow;
+
+.hello {
+  position: relative;
+  padding: 150px 0 80px;
+  min-height: 500px;
+  overflow-x: clip; // évite le scroll horizontal causé par la bande en 100vw
+
+  &__main {
+
+    &__contentContainer {
+      position: relative;
+
+      // ----- Titre et intro, au-dessus de la bande -----
+      &__title {
+        @include title;
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        color: $text-color;
+      }
+
+      &__intro {
+        position: relative;
+        z-index: 2;
+        margin-top: 16px;
+        text-align: center;
+        font-family: $textFont;
+        font-size: $n;
+        color: $text-color;
+      }
+    }
+
+    // ----- Liste de liens -----
+    &__primary {
+      position: relative;
+      z-index: 2;
+      margin: 60px auto 0;
+      max-width: 900px;
+    }
+
+    &__list {
+      display: grid;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      @include w600 {
+        gap: 20px;
+      }
+    }
+
+    &__item {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: helloIn 0.5s ease forwards;
+      animation-delay: calc(0.15s + var(--i) * 0.08s);
+
+      @media (prefers-reduced-motion: reduce) {
+        opacity: 1;
+        transform: none;
+        animation: none;
+      }
+    }
+
+    &__link {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 18px;
+      border: 2px solid $text-color;
+      border-radius: 14px;
+      background: $white;
+      box-shadow: 6px 6px 0 $hello-accent;
+      color: $text-color;
+      text-decoration: none;
+      font-family: $textFont;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+
+      @include w600 {
+        padding: 12px;
+        gap: 14px;
+      }
+
+      &:hover,
+      &:focus-visible {
+        transform: translate(-3px, -3px);
+        box-shadow: 9px 9px 0 $hello-accent;
+      }
+
+      &:active {
+        transform: translate(3px, 3px);
+        box-shadow: 2px 2px 0 $hello-accent;
+      }
+
+      &:focus-visible {
+        outline: 3px solid rgba($hello-accent, 0.5);
+        outline-offset: 4px;
+      }
+
+      &:hover .hello__main__icon,
+      &:focus-visible .hello__main__icon {
+        background: $hello-accent;
+        transform: rotate(45deg);
+      }
+    }
+
+    &__num {
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      opacity: 0.4;
+
+      @include w600 {
+        display: none;
+      }
+    }
+
+    &__label {
+      flex: 1;
+      font-weight: 700;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    }
+
+    &__icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      border: 2px solid $text-color;
+      border-radius: 10px;
+      background: $white;
+      transition: transform 0.25s ease, background 0.18s ease;
+    }
+  }
+}
+
+@keyframes helloIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Déjà défini pour la home: tu peux supprimer ce bloc si les deux fichiers sont dans la même feuille de style
+@keyframes moveColors {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: -60% 50%;
+  }
+}
+
+body:has(.hello) {
+  .header__main__menu__list, // ← à remplacer par la vraie classe du menu
+  .header__main__contactContainer__github, // ← bouton burger mobile, s'il existe
+  .footer,
+  .header__main__label,
+  .lang-switcher,
+  .header__main__contactContainer__contact { // ← sélecteur de langue, si tu veux l'enlever aussi
+    display: none;
+  }
+
+  .header__main {
+
+    display: flex;
+    justify-content: center;
+    grid-gap: 0;
+    @include w768 {
+      display: flex;
+      justify-content: center;
+
+    }
+  }
+}

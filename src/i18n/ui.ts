@@ -12,6 +12,8 @@ const fr = {
     'meta.projects.title': 'Projets – Tom Cremer, Développeur Back-end & Full-stack',
     'meta.projects.description': 'Les projets et études de cas de Tom Cremer, développeur back-end et full-stack en Belgique: applications Laravel, sites WordPress, application mobile Flutter.',
     'meta.project.titleSuffix': '– Projet | Tom Cremer',
+    'meta.hello.title': 'Projects – Tom Cremer',
+    'meta.hello.description': 'Vous trouverez plein de liens utile, comme mon portfolio, linkedin, github...',
 
     // Navigation
     'seo.jobTitle': 'Développeur Back-end & Full-stack',
@@ -85,6 +87,9 @@ const fr = {
     'about.p3': 'Blague à part, ce qui me passionne dans le web c\'est de pouvoir créer et sans aucune limite des sites tout aussi incroyables visuellement que logiquement, et surtout que ces sites soient accessibles partout et à n\'importe quel moment c\'est juste magique !',
     'about.p4Html': 'Ma devise ? <i>“Les records sont faits pour être battus”</i> — Robert Downey Jr, alias Iron Man. Une phrase qui résume bien ma vision: toujours chercher à aller plus loin, à progresser, et à repousser mes propres limites.',
     'about.faq.title': 'FAQ',
+
+    'hello.title': 'Tom Cremer',
+    'hello.intro': 'Tout ce qu\'il faut savoir, en quelques clics.'
 } as const;
 
 export type UIKey = keyof typeof fr;
@@ -98,6 +103,9 @@ const en: Partial<Record<UIKey, string>> = {
     'meta.projects.title': 'Projects – Tom Cremer, Back-end & Full-stack Developer',
     'meta.projects.description': 'Projects and case studies by Tom Cremer, back-end and full-stack developer in Belgium: Laravel applications, WordPress sites, a Flutter mobile app.',
     'meta.project.titleSuffix': '– Project | Tom Cremer',
+    'meta.hello.title': 'Hello – Tom Cremer',
+    'meta.hello.description': 'You will find a lot of usefull links in here, such as my portfolio, linkedin, github...',
+
 
     'seo.jobTitle': 'Back-end & Full-stack Developer',
     'home.hero.tagline': 'Back-end · Full-stack Developer',
@@ -165,6 +173,9 @@ const en: Partial<Record<UIKey, string>> = {
     'about.p3': 'Jokes aside, what I love about the web is being able to create, without limits, sites that are as impressive visually as they are logically — and above all, that they\'re accessible anywhere, anytime. That\'s just magic!',
     'about.p4Html': 'My motto? <i>“Records are made to be broken”</i> — Robert Downey Jr, aka Iron Man. A line that sums up my outlook: always trying to go further, to improve, and to push my own limits.',
     'about.faq.title': 'FAQ',
+
+    'hello.title': 'Tom Cremer',
+    'hello.intro': 'Everything you need to know, in just a few clicks.'
 };
 
 export const ui: Dictionary = {fr, en};

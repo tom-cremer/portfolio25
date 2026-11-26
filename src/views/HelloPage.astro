@@ -1,0 +1,77 @@
+---
+import Layout from "../layouts/Layout.astro";
+import {useTranslations} from '../i18n/utils';
+import type {Lang} from '../i18n/ui';
+
+interface Props {
+    lang: Lang;
+}
+
+const {lang} = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+    {label: 'Mon portfolio', url: 'https://tomcremer.be'},
+    {label: 'CV (Pdf)', url: 'https://tomcremer.be/cv/tom-cremer-cv-fr.pdf' },
+    {label: 'LinkedIn', url: 'https://linkedin.com/in/tom-cremer'},
+    {label: 'GitHub', url: 'https://github.com/tom-cremer'},
+    {label: 'Téléphone', url: 'tel:+32499911975'},
+    {label: 'Email', url: 'mailto:toi@exemple.be'},
+];
+---
+
+<Layout title={t('meta.hello.title')} description={t('meta.hello.description')}>
+    <section class="hello">
+        <div class="wrapper wrapper--smaller hello__wrapper">
+            <div class="hello__main">
+
+                <div class="hello__main__contentContainer" data-reveal>
+
+                    <div class="hello__main__contentContainer__background" data-hero="deco" aria-hidden="true">
+                        <div class="hello__main__contentContainer__background__mask">
+                            <div class="hello__main__contentContainer__background__mask__left"></div>
+                            <div class="hello__main__contentContainer__background__mask__right"></div>
+                        </div>
+                        <div class="hello__main__contentContainer__background__img"></div>
+                    </div>
+
+                    <h1 class="hello__main__contentContainer__title">
+                        {t('hello.title')}
+                    </h1>
+                    <p class="hello__main__contentContainer__intro">
+                        {t('hello.intro')}
+                    </p>
+                </div>
+
+                <div class="hello__main__primary">
+                    <ul class="hello__main__list">
+                        {links.map((l, i) => {
+                            const external = l.url.startsWith('http');
+                            return (
+                              <li class="hello__main__item" style={`--i:${i}`}>
+                                  <a
+                                    class="hello__main__link"
+                                    href={l.url}
+                                    target={external ? '_blank' : undefined}
+                                    rel={external ? 'noopener noreferrer' : undefined}
+                                  >
+                                      <span class="hello__main__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                                      <span class="hello__main__label">{l.label}</span>
+                                      <span class="hello__main__icon" aria-hidden="true">
+                                            <svg width="18" height="18" viewBox="0 0 14 14" fill="none"
+                                                 stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                                 stroke-linejoin="round">
+                                                <path d="M3 11L11 3M5 3h6v6"/>
+                                            </svg>
+                                        </span>
+                                  </a>
+                              </li>
+                            );
+                        })}
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</Layout>

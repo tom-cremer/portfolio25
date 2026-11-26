@@ -28,6 +28,7 @@ export const routes = {
     home: {fr: '/', en: '/en/'},
     about: {fr: '/apropos', en: '/en/about'},
     projects: {fr: '/projets', en: '/en/projects'},
+    hello: {fr: '/hello', en: '/en/hello'},
 } as const;
 export type RouteKey = keyof typeof routes;
 

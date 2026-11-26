@@ -23,7 +23,7 @@ if (!existsSync(DIST)) {
 }
 
 // 1. Every page from the original FR build still exists
-const baseline = readFileSync('scripts/fixtures/fr-pages-baseline.txt', 'utf8').split('\n').filter(Boolean);
+const baseline = readFileSync('scripts/fixtures/fr-pages-baseline.txt', 'utf8').split(/\r?\n/).filter(Boolean);
 for (const page of baseline) {
     if (!existsSync(join(DIST, page))) fail(`FR page missing: ${page}`);
     else if (htmlLang(read(page)) !== 'fr') fail(`FR page without lang="fr": ${page}`);
@@ -245,7 +245,7 @@ for (const slug of caseStudySlugs) {
         if (!existsSync(join(DIST, page))) continue;
         const html = read(page);
         if (/__badge/.test(html) || /card-project__badge/.test(read(list))) fail(`custom badge used instead of .tag: ${page}`);
-        if (!/<header class="caseStudy__header">[\s\S]*?class="tag tag--/.test(html)) fail(`case-study header lacks the shared .tag: ${page}`);
+        if (!/<header class="caseStudy__header"[^>]*>[\s\S]*?class="tag tag--/.test(html)) fail(`case-study header lacks the shared .tag: ${page}`);
         const body = html.match(/<section class="caseStudy__body">[\s\S]*?<\/section>/)?.[0] ?? '';
         for (const [a, text] of [...body.matchAll(/(<a [^>]*href="https?:[^"]*"[^>]*>)([^<]*)<\/a>/g)].map((m) => [m[1], m[2]])) {
             if (!/target="_blank"/.test(a) || !/rel="noopener noreferrer"/.test(a)) fail(`external link not opening in a new tab: ${page}`);

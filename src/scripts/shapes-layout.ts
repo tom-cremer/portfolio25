@@ -44,7 +44,7 @@ const clamp = (value: number, min: number, max: number) => Math.min(max, Math.ma
 
 // Plus l'écran est large, plus il y a de formes
 export function shapeCount(width: number): number {
-    return clamp(Math.round(width / 2), 10, 100 );
+    return clamp(Math.round(width / 30), 20, 60);
 }
 
 // Rayon extérieur (trait compris) d'une forme, en px

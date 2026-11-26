@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {mulberry32, pickShapes, restingLayout, shapeCount, shapeRadius, SHAPE_COLORS} from './shapes-layout.ts';
 
 test('shape count grows with width within bounds', () => {
-    assert.equal(shapeCount(320), 10);
-    assert.equal(shapeCount(1200), 20);
-    assert.equal(shapeCount(2560), 26);
+    assert.equal(shapeCount(320), 20);
+    assert.equal(shapeCount(1200), 40);
+    assert.equal(shapeCount(2560), 60);
 });
 
 test('shape radius stays readable on mobile and capped on large screens', () => {
